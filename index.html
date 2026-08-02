@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friends Day ❤️</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Bengali', 'Segoe UI', sans-serif}
+    body{
+        background:linear-gradient(135deg,#a8edea,#fed6e3);
+        min-height:100vh;
+        text-align:center;
+        padding:20px;
+        color:#333;
+        overflow-x:hidden;
+    }
+    .page{display:none;animation:fadeIn 0.8s ease}
+    .page.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+    
+    h1{color:#ff6b9d;font-size:2.2em;margin:20px 0;text-shadow:2px 2px 4px white}
+    h2{color:#6a5acd;margin-bottom:15px}
+    p{font-size:1.2em;line-height:1.8;margin:10px 0}
+    
+    .card{
+        background:white;padding:25px;border-radius:20px;
+        width:90%;max-width:400px;margin:20px auto;
+        box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        border:3px dashed #ff6b9d
+    }
+    
+    .emoji{font-size:4em;margin:20px 0}
+    .photo{
+        width:200px;height:200px;border-radius:50%;
+        object-fit:cover;border:5px solid white;
+        box-shadow:0 8px 20px rgba(0,0,0,0.2);margin:15px auto
+    }
+    
+    button{
+        background:linear-gradient(135deg,#ff6b9d,#c44569);
+        color:white;border:none;padding:14px 30px;
+        border-radius:30px;font-size:1.1em;font-weight:700;
+        cursor:pointer;margin-top:20px;box-shadow:0 5px 15px rgba(255,107,157,0.4);
+        transition:0.3s
+    }
+    button:hover{transform:scale(1.08)}
+    
+    .balloons{font-size:3em;animation:float 3s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <div class="balloons">🎈🎉🎈</div>
+    <h1>শুভ বন্ধুত্ব দিবস!</h1>
+    <div class="card">
+        <div class="emoji">👬👭</div>
+        <p>আমার পাগল বন্ধুদের জন্য,</p>
+        <p>তোদের জন্য একটা ছোট্ট surprise বানালাম...</p>
+        <p>❤️</p>
+    </div>
+    <p>শুরু করতে TAP করো</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <h1>তোরা আমার...</h1>
+    <div class="card">
+        <h2>টেনশনের ডাক্তার 🛋️</h2>
+        <p>মন খারাপ হলে তোরাই পাশে থাকিস</p>
+    </div>
+    <div class="card">
+        <h2>বদমাইশির সঙ্গী 😈</h2>
+        <p>সব পাগলামি তোদের সাথেই হয়</p>
+    </div>
+    <button onclick="next(3)">পরেরটা →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h1>পুরোনো স্মৃতি</h1>
+    <p>আমাদের সবচেয়ে ভালো মুহূর্তগুলো</p>
+    <img src="./friend1.jpg" class="photo">
+    <div class="card">
+        <p>"বন্ধুরা হলো সেই পরিবার, যাদের আমরা নিজেরা বেছে নিই"</p>
+    </div>
+    <button onclick="next(4)">পরেরটা →</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <h1>ধন্যবাদ</h1>
+    <div class="card">
+        <div class="emoji">🥳</div>
+        <p>হাসির জন্য ধন্যবাদ,</p>
+        <p>সাপোর্ট করার জন্য ধন্যবাদ,</p>
+        <p>আমার আপনজন হওয়ার জন্য ধন্যবাদ।</p>
+        <br>
+        <p><b>তোদের খুব ভালোবাসি! ❤️</b></p>
+    </div>
+    <img src="./friend2.jpg" class="photo">
+    <p style="margin-top:20px;font-size:0.9em">এটা তোর gang এ share কর</p>
+</div>
+
+<script>
+let current = 1;
+function next(n){
+    document.getElementById('p'+current).classList.remove('active');
+    document.getElementById('p'+n).classList.add('active');
+    current = n;
+}
+document.body.addEventListener('click', function(e){
+    if(current==1 && !e.target.closest('button')) next(2);
+});
+</script>
+
+</body>
+</html>
